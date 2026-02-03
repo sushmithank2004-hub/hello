@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait... Am I Mental? 🤔</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #ff4757;
+            text-shadow: 3px 3px 0 #ffcccc, 6px 6px 0 rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+            animation: wobble 3s infinite;
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #3742fa;
+            background: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            transform: rotate(1deg);
+            border: 3px dashed #ff6b81;
+        }
+        
+        .main-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 20px 20px 0 rgba(255, 107, 129, 0.3);
+            border: 8px solid #ff6b81;
+            position: relative;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .main-box::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff9a9e, #a18cd1, #ff9a9e);
+            z-index: -1;
+            border-radius: 40px;
+            animation: borderGlow 4s infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .question-area {
+            background: #fff9f9;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 4px dotted #ff6b81;
+            transform: rotate(-1deg);
+        }
+        
+        .thought-text {
+            font-size: 2.2rem;
+            color: #2f3542;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ff6b6b, #ffa502);
+            padding: 5px 15px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #ff4757;
+            display: inline-block;
+            transform: rotate(1deg);
+            animation: highlightPulse 2s infinite;
+        }
+        
+        @keyframes highlightPulse {
+            0%, 100% { transform: rotate(1deg) scale(1); }
+            50% { transform: rotate(1deg) scale(1.05); }
+        }
+        
+        .emoji-bubble {
+            font-size: 3rem;
+            margin-top: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .buttons-area {
+            position: relative;
+            height: 250px;
+            margin: 40px auto;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            overflow: visible;
+            padding: 20px;
+            border: 5px dashed #a18cd1;
+        }
+        
+        .fun-button {
+            padding: 25px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Sans MS', cursive;
+            position: absolute;
+            z-index: 100;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+            min-width: 220px;
+        }
+        
+        .fun-button:hover {
+            transform: translateY(-5px);
+        }
+        
+        .yes-btn {
+            background: linear-gradient(45deg, #2ed573, #1dd1a1);
+            color: white;
+            left: 20%;
+            top: 60px;
+            transform: rotate(-3deg);
+            border: 5px solid #10ac84;
+        }
+        
+        .no-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff9f43);
+            color: white;
+            left: 55%;
+            top: 60px;
+            transform: rotate(3deg);
+            border: 5px solid #ee5a24;
+        }
+        
+        .attempt-counter {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff4757;
+            border: 3px solid #ffcccc;
+            box-shadow: 5px 5px 0 rgba(255, 107, 129, 0.3);
+            transform: rotate(2deg);
+        }
+        
+        .counter-number {
+            font-size: 2rem;
+            color: #3742fa;
+            background: #ffcccc;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            animation: countPulse 1s infinite;
+        }
+        
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .result-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 40px;
+            border: 6px solid #2ed573;
+            display: none;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .result-box.active {
+            display: block;
+        }
+        
+        .result-text {
+            font-size: 2.5rem;
+            color: #ff4757;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            transform: rotate(-1deg);
+        }
+        
+        .crying-emoji {
+            font-size: 4rem;
+            margin: 0 10px;
+            animation: cryHard 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes cryHard {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-10deg); }
+            50% { transform: translateY(10px) rotate(10deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+        
+        .tear-drop {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to bottom, #74b9ff, #0984e3);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            z-index: 1;
+            animation: tearFall 3s linear infinite;
+        }
+        
+        @keyframes tearFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        .floating-stuff {
+            position: absolute;
+            font-size: 40px;
+            z-index: 1;
+            animation: floatAround 15s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(50px, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #2f3542;
+            font-size: 1rem;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            border: 3px dotted #a18cd1;
+            transform: rotate(1deg);
+        }
+        
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .thought-text {
+                font-size: 1.7rem;
+            }
+            
+            .fun-button {
+                padding: 20px 30px;
+                font-size: 1.4rem;
+                min-width: 180px;
+            }
+            
+            .yes-btn {
+                left: 10%;
+            }
+            
+            .no-btn {
+                left: 45%;
+            }
+            
+            .buttons-area {
+                height: 300px;
+            }
+            
+            .result-text {
+                font-size: 2rem;
+            }
+            
+            .crying-emoji {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .fun-button {
+                padding: 15px 25px;
+                font-size: 1.2rem;
+                min-width: 150px;
+            }
+            
+            .yes-btn {
+                left: 5%;
+                top: 40px;
+            }
+            
+            .no-btn {
+                left: 35%;
+                top: 140px;
+            }
+            
+            .buttons-area {
+                height: 350px;
+            }
+            
+            .thought-text {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* Funny button shake */
+        @keyframes funnyShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-15px) rotate(-5deg); }
+            20%, 40%, 60%, 80% { transform: translateX(15px) rotate(5deg); }
+        }
+        
+        .shake-hard {
+            animation: funnyShake 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WAIT... AM I MENTAL? 🤪</h1>
+            <div class="tagline">
+                The most important question of your life!
+            </div>
+        </div>
+        
+        <div class="main-box">
+            <div class="question-area">
+                <div class="thought-text">
+                    Okay so like... I was thinking...
+                </div>
+                <div class="thought-text">
+                    Do you think I'm kinda... you know...
+                    <span class="highlight">MENTAL? 🧠⚡</span>
+                </div>
+                <div class="thought-text">
+                    Like for real though... be honest! 👀
+                </div>
+                <div class="emoji-bubble">
+                    🤔 ❓ 🤯 ❓
+                </div>
+            </div>
+            
+            <div class="buttons-area" id="buttonsArea">
+                <!-- Buttons will be added by JavaScript -->
+            </div>
+            
+            <div class="attempt-counter">
+                Times you tried to click NO: 
+                <span class="counter-number" id="attemptCount">0</span>
+                <br>
+                <small>(It's running away from you! 😜)</small>
+            </div>
+            
+            <div class="result-box" id="resultBox">
+                <div class="result-text">
+                    <span class="crying-emoji">😭</span>
+                    <span class="crying-emoji">😢</span>
+                    <span class="crying-emoji">💔</span>
+                    <br>
+                    I KNEW IT!! You really think I'm mental! 
+                    <span class="crying-emoji">😞</span>
+                    <br><br>
+                    You actually admitted it... 
+                    <span class="crying-emoji">🤧</span>
+                    <br><br>
+                    My heart is broken 💔
+                </div>
+                <button class="fun-button" id="restartBtn" style="position: relative; left: 50%; transform: translateX(-50%); background: linear-gradient(45deg, #a18cd1, #fbc2eb); border-color: #8a78b9;">
+                    TRY AGAIN? 🤷‍♂️
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Disclaimer: This is just for fun! You're probably not mental... maybe 😅
+            <br>
+            <small>(Unless you keep trying to click NO... then maybe a little 🤪)</small>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const buttonsArea = document.getElementById('buttonsArea');
+            const attemptCount = document.getElementById('attemptCount');
+            const resultBox = document.getElementById('resultBox');
+            const restartBtn = document.getElementById('restartBtn');
+            
+            // State
+            let attempts = 0;
+            let yesClicked = false;
+            let noButton, yesButton;
+            let noButtonMoving = false;
+            
+            // Create floating stuff
+            createFloatingStuff();
+            
+            // Create buttons
+            createButtons();
+            
+            function createFloatingStuff() {
+                const emojis = ['🤯', '🧠', '🤪', '😜', '🤔', '😵', '💀', '👻', '🌈', '⭐'];
+                
+                for (let i = 0; i < 15; i++) {
+                    const float = document.createElement('div');
+                    float.className = 'floating-stuff';
+                    float.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    const size = 20 + Math.random() * 40;
+                    float.style.fontSize = `${size}px`;
+                    float.style.left = `${Math.random() * 100}vw`;
+                    float.style.top = `${Math.random() * 100}vh`;
+                    
+                    const duration = 10 + Math.random() * 20;
+                    float.style.animation = `floatAround ${duration}s infinite linear`;
+                    float.style.animationDelay = `${Math.random() * 5}s`;
+                    
+                    document.body.appendChild(float);
+                }
+            }
+            
+            function createButtons() {
+                // Clear area
+                buttonsArea.innerHTML = '';
+                
+                // Create YES button
+                yesButton = document.createElement('button');
+                yesButton.className = 'fun-button yes-btn';
+                yesButton.textContent = 'YEAH, KINDA 😅';
+                yesButton.id = 'yesButton';
+                
+                // Create NO button
+                noButton = document.createElement('button');
+                noButton.className = 'fun-button no-btn';
+                noButton.textContent = 'NO WAY! 😎';
+                noButton.id = 'noButton';
+                
+                // Add buttons
+                buttonsArea.appendChild(yesButton);
+                buttonsArea.appendChild(noButton);
+                
+                // YES button click
+                yesButton.addEventListener('click', function() {
+                    if (!yesClicked) {
+                        yesClicked = true;
+                        noButtonMoving = true; // Stop NO button from moving
+                        
+                        // Show result
+                        resultBox.classList.add('active');
+                        
+                        // Change YES button
+                        yesButton.textContent = "YOU SAID IT! 😭";
+                        yesButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ff4757)';
+                        yesButton.style.borderColor = '#ff4757';
+                        
+                        // Disable and hide NO button
+                        noButton.style.display = 'none';
+                        
+                        // Create tears
+                        createTears();
+                        
+                        // Play crying sound effect
+                        playCrySound();
+                    }
+                });
+                
+                // NO button - MOVES AWAY when you try to click!
+                noButton.addEventListener('mouseenter', function() {
+                    if (!noButton.disabled && !noButtonMoving) {
+                        moveNoButtonAway();
+                        attempts++;
+                        attemptCount.textContent = attempts;
+                        
+                        // Shake animation
+                        noButton.classList.add('shake-hard');
+                        setTimeout(() => {
+                            noButton.classList.remove('shake-hard');
+                        }, 500);
+                        
+                        // Funny messages as attempts increase
+                        updateNoButtonText();
+                    }
+                });
+                
+                noButton.addEventListener('click', function(e) {
+                    if (!noButton.disabled && !noButtonMoving) {
+                        e.preventDefault();
+                        moveNoButtonAway();
+                        attempts++;
+                        attemptCount.textContent = attempts;
+                        
+                        // Shake animation
+                        noButton.classList.add('shake-hard');
+                        setTimeout(() => {
+                            noButton.classList.remove('shake-hard');
+                        }, 500);
+                        
+                        // Funny messages
+                        updateNoButtonText();
+                    }
+                });
+                
+                // Touch for mobile
+                noButton.addEventListener('touchstart', function(e) {
+                    if (!noButton.disabled && !noButtonMoving) {
+                        e.preventDefault();
+                        moveNoButtonAway();
+                        attempts++;
+                        attemptCount.textContent = attempts;
+                        updateNoButtonText();
+                    }
+                }, { passive: false });
+                
+                // Auto-move NO button every 4 seconds
+                const autoMoveInterval = setInterval(() => {
+                    if (!noButton.disabled && !noButtonMoving && attempts < 15) {
+                        moveNoButtonAway();
+                    }
+                }, 4000);
+            }
+            
+            function moveNoButtonAway() {
+                const area = buttonsArea;
+                const areaRect = area.getBoundingClientRect();
+                const buttonRect = noButton.getBoundingClientRect();
+                
+                const maxX = areaRect.width - buttonRect.width - 40;
+                const maxY = areaRect.height - buttonRect.height - 40;
+                
+                // Calculate position AWAY from YES button
+                const yesButtonRect = yesButton.getBoundingClientRect();
+                const yesCenterX = yesButtonRect.left + yesButtonRect.width/2 - areaRect.left;
+                const yesCenterY = yesButtonRect.top + yesButtonRect.height/2 - areaRect.top;
+                
+                let newX, newY;
+                let attemptsToPlace = 0;
+                let bestDistance = 0;
+                let bestX = 0, bestY = 0;
+                
+                // Try to find a position far from YES button
+                while (attemptsToPlace < 30) {
+                    newX = Math.random() * maxX;
+                    newY = Math.random() * maxY;
+                    
+                    // Calculate distance from YES button
+                    const distance = Math.sqrt(
+                        Math.pow(newX - yesCenterX, 2) + 
+                        Math.pow(newY - yesCenterY, 2)
+                    );
+                    
+                    if (distance > bestDistance) {
+                        bestDistance = distance;
+                        bestX = newX;
+                        bestY = newY;
+                    }
+                    
+                    attemptsToPlace++;
+                    
+                    // If we found a position far enough, use it
+                    if (distance > 150) {
+                        break;
+                    }
+                }
+                
+                // Move button with funny bounce AWAY from YES
+                noButton.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                noButton.style.left = `${bestX}px`;
+                noButton.style.top = `${bestY}px`;
+                
+                // Random rotation for fun
+                const rotation = -10 + Math.random() * 20;
+                noButton.style.transform = `rotate(${rotation}deg)`;
+                
+                // Remove transition after move
+                setTimeout(() => {
+                    noButton.style.transition = '';
+                }, 500);
+            }
+            
+            function updateNoButtonText() {
+                if (attempts === 3) {
+                    noButton.textContent = "STOP CHASING ME! 😤";
+                    noButton.style.background = 'linear-gradient(45deg, #ff9f43, #ffaf60)';
+                } else if (attempts === 6) {
+                    noButton.textContent = "SERIOUSLY?! 😫";
+                    noButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ff8a8a)';
+                } else if (attempts === 9) {
+                    noButton.textContent = "I'M NOT MENTAL! 😡";
+                    noButton.style.background = 'linear-gradient(45deg, #3742fa, #5352ed)';
+                } else if (attempts === 12) {
+                    noButton.textContent = "OK FINE! 😩";
+                    noButton.style.background = 'linear-gradient(45deg, #a18cd1, #fbc2eb)';
+                } else if (attempts === 15) {
+                    noButton.textContent = "JUST CLICK YES! 😭";
+                    setTimeout(() => {
+                        yesButton.click();
+                    }, 1000);
+                }
+            }
+            
+            function createTears() {
+                for (let i = 0; i < 25; i++) {
+                    const tear = document.createElement('div');
+                    tear.className = 'tear-drop';
+                    
+                    // Random position
+                    tear.style.left = `${10 + Math.random() * 80}vw`;
+                    tear.style.top = `-50px`;
+                    
+                    // Random size
+                    const size = 10 + Math.random() * 20;
+                    tear.style.width = `${size}px`;
+                    tear.style.height = `${size * 1.5}px`;
+                    
+                    // Random animation
+                    const duration = 2 + Math.random() * 4;
+                    const delay = Math.random() * 2;
+                    tear.style.animation = `tearFall ${duration}s linear ${delay}s infinite`;
+                    
+                    document.body.appendChild(tear);
+                }
+            }
+            
+            function playCrySound() {
+                // Create funny crying sound with Web Audio API
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(300, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(150, audioContext.currentTime + 0.5);
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                } catch (e) {
+                    console.log("Couldn't play sound, but imagine a sad trombone 😢");
+                }
+            }
+            
+            // Restart button
+            restartBtn.addEventListener('click', function() {
+                // Reset everything
+                attempts = 0;
+                yesClicked = false;
+                noButtonMoving = false;
+                attemptCount.textContent = '0';
+                
+                // Hide result box
+                resultBox.classList.remove('active');
+                
+                // Remove tears
+                document.querySelectorAll('.tear-drop').forEach(tear => tear.remove());
+                
+                // Recreate buttons
+                createButtons();
+                
+                // Reset YES button
+                yesButton.style.display = 'block';
+                noButton.style.display = 'block';
+            });
+            
+            // Keyboard controls
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'y' || e.key === 'Y') {
+                    yesButton.click();
+                } else if (e.key === 'n' || e.key === 'N') {
+                    // Try to trigger NO button movement
+                    moveNoButtonAway();
+                    attempts++;
+                    attemptCount.textContent = attempts;
+                    updateNoButtonText();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    restartBtn.click();
+                }
+            });
+            
+            // Add instructions tooltip
+            setTimeout(() => {
+                const tip = document.createElement('div');
+                tip.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: rgba(255, 255, 255, 0.9);
+                    padding: 15px;
+                    border-radius: 15px;
+                    border: 3px solid #ff6b81;
+                    font-size: 1rem;
+                    z-index: 1000;
+                    max-width: 250px;
+                    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+                    transform: rotate(2deg);
+                `;
+                tip.innerHTML = `
+                    <strong>Tip:</strong> Try clicking NO!<br>
+                    (It runs away from you! 😉)
+                `;
+                document.body.appendChild(tip);
+                
+                // Remove tip after 8 seconds
+                setTimeout(() => {
+                    tip.style.opacity = '0';
+                    tip.style.transition = 'opacity 1s';
+                    setTimeout(() => tip.remove(), 1000);
+                }, 8000);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
